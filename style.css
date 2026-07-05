@@ -1,0 +1,2949 @@
+/* ==========================================================
+   IMPORTAÇÃO DAS FONTES
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap');
+
+/* ==========================================================
+   RESET
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+button{
+    font-family:inherit;
+}
+
+:focus{
+    outline:none;
+}
+
+/* ==========================================================
+   VARIÁVEIS
+========================================================== */
+
+:root{
+
+    --bg:#090914;
+    --bg2:#151528;
+    --bg3:#23173E;
+
+    --pink:#FF5FA2;
+    --pinkDark:#FF3F8A;
+    --purple:#8C6BFF;
+    --purpleDark:#6D4DFF;
+
+    --gold:#FFD99A;
+
+    --white:#FFFFFF;
+
+    --text:#F8F7FF;
+    --textSoft:#D9D4EC;
+
+    --glass:rgba(255,255,255,.08);
+    --glassStrong:rgba(255,255,255,.12);
+
+    --border:rgba(255,255,255,.12);
+
+    --shadow:
+        0 25px 60px rgba(0,0,0,.35);
+
+    --radius:28px;
+
+    --transition:.35s ease;
+
+}
+
+/* ==========================================================
+   BODY
+========================================================== */
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    padding:45px 20px;
+
+    display:flex;
+    justify-content:center;
+
+    position:relative;
+
+    background:
+
+    radial-gradient(circle at top left,
+    rgba(140,107,255,.18),
+    transparent 30%),
+
+    radial-gradient(circle at bottom right,
+    rgba(255,95,162,.18),
+    transparent 35%),
+
+    linear-gradient(
+    145deg,
+    var(--bg),
+    var(--bg2),
+    var(--bg3));
+
+}
+
+/* ==========================================================
+   FUNDO
+========================================================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-100;
+
+}
+
+/* ==========================================================
+   AURORAS
+========================================================== */
+
+.background::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:700px;
+    height:700px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(255,95,162,.45),
+    transparent 70%);
+
+    filter:blur(120px);
+
+    top:-250px;
+    left:-180px;
+
+    animation:auroraPink 16s ease-in-out infinite alternate;
+
+}
+
+.background::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:650px;
+    height:650px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(140,107,255,.35),
+    transparent 70%);
+
+    filter:blur(120px);
+
+    right:-180px;
+    bottom:-220px;
+
+    animation:auroraPurple 18s ease-in-out infinite alternate;
+
+}
+
+/* ==========================================================
+   ESTRELAS
+========================================================== */
+
+.stars{
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+
+    radial-gradient(#ffffff 1px,transparent 1px),
+
+    radial-gradient(#ffffff 1px,transparent 1px),
+
+    radial-gradient(#ffffff 2px,transparent 2px);
+
+    background-size:
+
+    120px 120px,
+
+    170px 170px,
+
+    260px 260px;
+
+    background-position:
+
+    0 0,
+
+    80px 60px,
+
+    40px 120px;
+
+    opacity:.28;
+
+    animation:starsMove 80s linear infinite;
+
+}
+
+/* ==========================================================
+   PARTÍCULAS
+========================================================== */
+
+.background .stars::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+
+    radial-gradient(rgba(255,255,255,.7) 1px,transparent 1px);
+
+    background-size:220px 220px;
+
+    opacity:.2;
+
+    animation:twinkle 8s ease-in-out infinite;
+
+}
+
+/* ==========================================================
+   CONTAINER PRINCIPAL
+========================================================== */
+
+.container{
+
+    width:100%;
+
+    max-width:980px;
+
+    position:relative;
+
+    padding:55px;
+
+    border-radius:36px;
+
+    overflow:hidden;
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        rgba(255,255,255,.09),
+
+        rgba(255,255,255,.05)
+
+    );
+
+    backdrop-filter:blur(24px);
+
+    -webkit-backdrop-filter:blur(24px);
+
+    border:1px solid var(--border);
+
+    box-shadow:
+
+        var(--shadow),
+
+        inset 0 1px 0 rgba(255,255,255,.12);
+
+}
+
+/* brilho superior */
+
+.container::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    top:0;
+
+    height:2px;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.75),
+
+        transparent
+
+    );
+
+}
+
+/* brilho interno */
+
+.container::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    pointer-events:none;
+
+    background:
+
+    linear-gradient(
+
+        145deg,
+
+        rgba(255,255,255,.05),
+
+        transparent 40%
+
+    );
+
+}
+
+/* ==========================================================
+   SEÇÕES
+========================================================== */
+
+section{
+
+    position:relative;
+
+}
+
+.header,
+.profile,
+.machine,
+.result,
+footer{
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+/* ==========================================================
+   SCROLL
+========================================================== */
+
+::-webkit-scrollbar{
+
+    width:11px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#121221;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    border-radius:50px;
+
+    background:
+
+    linear-gradient(
+
+        var(--pink),
+
+        var(--purple)
+
+    );
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:
+
+    linear-gradient(
+
+        var(--pinkDark),
+
+        var(--purpleDark)
+
+    );
+
+}
+
+/* ==========================================================
+   ANIMAÇÕES
+========================================================== */
+
+@keyframes starsMove{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(120px);
+
+    }
+
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+
+        opacity:.18;
+
+    }
+
+    50%{
+
+        opacity:.42;
+
+    }
+
+}
+
+@keyframes auroraPink{
+
+    from{
+
+        transform:
+
+        translate(0,0)
+
+        scale(1);
+
+    }
+
+    to{
+
+        transform:
+
+        translate(80px,40px)
+
+        scale(1.15);
+
+    }
+
+}
+
+@keyframes auroraPurple{
+
+    from{
+
+        transform:
+
+        translate(0,0)
+
+        scale(1);
+
+    }
+
+    to{
+
+        transform:
+
+        translate(-80px,-50px)
+
+        scale(1.18);
+
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVIDADE BASE
+========================================================== */
+
+@media (max-width:900px){
+
+    body{
+
+        padding:25px 15px;
+
+    }
+
+    .container{
+
+        padding:35px;
+
+        border-radius:28px;
+
+    }
+
+}
+
+@media (max-width:600px){
+
+    body{
+
+        padding:15px 10px;
+
+    }
+
+    .container{
+
+        padding:22px;
+
+        border-radius:22px;
+
+    }
+
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:65px;
+
+}
+
+.header h1{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:clamp(3rem,6vw,4.8rem);
+
+    color:#FFE5F0;
+
+    line-height:1.1;
+
+    text-shadow:
+
+        0 0 18px rgba(255,120,180,.25),
+        0 0 40px rgba(255,120,180,.18);
+
+    animation:titleFloat 5s ease-in-out infinite;
+
+}
+
+.subtitle{
+
+    margin:22px auto 0;
+
+    max-width:700px;
+
+    color:var(--textSoft);
+
+    line-height:1.9;
+
+    font-size:1.08rem;
+
+    font-weight:300;
+
+    letter-spacing:.3px;
+
+}
+
+/* ==========================================================
+   PERFIL
+========================================================== */
+
+.profile{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+    padding:45px;
+
+    border-radius:32px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.06),
+            rgba(255,255,255,.03)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    overflow:hidden;
+
+}
+
+/* brilho interno */
+
+.profile::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at top,
+
+        rgba(255,255,255,.10),
+
+        transparent 60%);
+
+    pointer-events:none;
+
+}
+
+.profile>*{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+/* ==========================================================
+   FOTO
+========================================================== */
+
+.photo{
+
+    position:relative;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    padding:8px;
+
+    margin-bottom:30px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--pink),
+            #FFC4DD,
+            var(--purple)
+        );
+
+    animation:photoFloat 4s ease-in-out infinite;
+
+    box-shadow:
+
+        0 0 45px rgba(255,95,162,.28);
+
+}
+
+/* brilho girando */
+
+.photo::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-12px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(255,255,255,.15);
+
+    animation:rotateBorder 14s linear infinite;
+
+}
+
+.photo img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid #1B1730;
+
+}
+
+/* ==========================================================
+   TÍTULO
+========================================================== */
+
+.profile h2{
+
+    font-size:2.2rem;
+
+    margin-bottom:18px;
+
+    color:white;
+
+    font-weight:700;
+
+}
+
+/* ==========================================================
+   TEXTO
+========================================================== */
+
+.profile>p{
+
+    max-width:700px;
+
+    color:var(--textSoft);
+
+    line-height:2;
+
+    font-size:1.03rem;
+
+    margin-bottom:45px;
+
+}
+
+/* ==========================================================
+   CONTADOR
+========================================================== */
+
+.contador-amor{
+
+    width:100%;
+
+    max-width:700px;
+
+    padding:35px;
+
+    border-radius:28px;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            rgba(255,255,255,.08),
+
+            rgba(255,255,255,.04)
+
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.08),
+
+        0 12px 30px rgba(0,0,0,.18);
+
+}
+
+.contador-amor h2{
+
+    font-size:1.8rem;
+
+    margin-bottom:20px;
+
+    color:#FFE6EF;
+
+}
+
+/* ==========================================================
+   NÚMERO
+========================================================== */
+
+.dias-juntos{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:260px;
+
+    min-height:90px;
+
+    padding:15px 30px;
+
+    margin-bottom:18px;
+
+    border-radius:24px;
+
+    font-size:3rem;
+
+    font-weight:700;
+
+    color:white;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--pink),
+
+            var(--purple)
+
+        );
+
+    box-shadow:
+
+        0 15px 35px rgba(255,95,162,.35);
+
+    letter-spacing:2px;
+
+}
+
+/* texto inferior */
+
+.contador-amor p{
+
+    color:var(--textSoft);
+
+    font-size:1rem;
+
+    line-height:1.8;
+
+}
+
+/* ==========================================================
+   ANIMAÇÕES
+========================================================== */
+
+@keyframes titleFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+}
+
+@keyframes photoFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+
+@keyframes rotateBorder{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVO
+========================================================== */
+
+@media(max-width:768px){
+
+    .header{
+
+        margin-bottom:45px;
+
+    }
+
+    .header h1{
+
+        font-size:2.6rem;
+
+    }
+
+    .subtitle{
+
+        font-size:.95rem;
+
+    }
+
+    .profile{
+
+        padding:30px 20px;
+
+    }
+
+    .photo{
+
+        width:170px;
+
+        height:170px;
+
+    }
+
+    .profile h2{
+
+        font-size:1.6rem;
+
+    }
+
+    .profile>p{
+
+        font-size:.95rem;
+
+        line-height:1.8;
+
+    }
+
+    .contador-amor{
+
+        padding:25px 18px;
+
+    }
+
+    .contador-amor h2{
+
+        font-size:1.4rem;
+
+    }
+
+    .dias-juntos{
+
+        min-width:200px;
+
+        min-height:75px;
+
+        font-size:2.2rem;
+
+    }
+
+}
+
+@media(max-width:420px){
+
+    .photo{
+
+        width:135px;
+
+        height:135px;
+
+    }
+
+    .profile h2{
+
+        font-size:1.3rem;
+
+    }
+
+    .dias-juntos{
+
+        width:100%;
+
+        min-width:unset;
+
+        font-size:1.8rem;
+
+        padding:15px;
+
+    }
+
+}
+
+/* ==========================================================
+   MÁQUINA DAS CARTAS
+========================================================== */
+
+.machine{
+
+    position:relative;
+
+    width:100%;
+
+    max-width:860px;
+
+    margin:0 auto 55px;
+
+    padding:35px 0;
+
+    overflow:hidden;
+
+    border-radius:34px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,.03)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.08),
+
+        inset 0 -1px rgba(0,0,0,.15),
+
+        0 20px 50px rgba(0,0,0,.25);
+
+}
+
+/* brilho superior */
+
+.machine::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    top:0;
+
+    height:2px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.65),
+            transparent
+        );
+
+}
+
+/* brilho inferior */
+
+.machine::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    pointer-events:none;
+
+    background:
+
+    radial-gradient(
+
+        circle at center,
+
+        rgba(255,255,255,.05),
+
+        transparent 70%
+
+    );
+
+}
+
+/* ==========================================================
+   FADE
+========================================================== */
+
+.fade{
+
+    position:absolute;
+
+    top:0;
+
+    width:140px;
+
+    height:100%;
+
+    z-index:20;
+
+    pointer-events:none;
+
+}
+
+.fade.left{
+
+    left:0;
+
+    background:
+
+    linear-gradient(
+
+        to right,
+
+        rgba(20,18,35,1),
+
+        rgba(20,18,35,.8),
+
+        transparent
+
+    );
+
+}
+
+.fade.right{
+
+    right:0;
+
+    background:
+
+    linear-gradient(
+
+        to left,
+
+        rgba(20,18,35,1),
+
+        rgba(20,18,35,.8),
+
+        transparent
+
+    );
+
+}
+
+/* ==========================================================
+   LINHA CENTRAL
+========================================================== */
+
+.selector{
+
+    position:absolute;
+
+    left:50%;
+
+    top:0;
+
+    transform:translateX(-50%);
+
+    width:6px;
+
+    height:100%;
+
+    border-radius:100px;
+
+    background:
+
+        linear-gradient(
+
+            #FFD99A,
+
+            #FFFFFF,
+
+            #FFD99A
+
+        );
+
+    box-shadow:
+
+        0 0 15px rgba(255,255,255,.7),
+
+        0 0 35px rgba(255,95,162,.5),
+
+        0 0 70px rgba(255,95,162,.35);
+
+    z-index:50;
+
+}
+
+/* ==========================================================
+   ESTEIRA
+========================================================== */
+
+.cards-track{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:24px;
+
+    width:max-content;
+
+    padding:15px 45px;
+
+}
+
+/* ==========================================================
+   CARTA
+========================================================== */
+
+.card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    width:145px;
+
+    height:190px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    border-radius:24px;
+
+    cursor:default;
+
+    user-select:none;
+
+    transition:
+
+        transform .35s,
+
+        box-shadow .35s,
+
+        border-color .35s;
+
+    background:
+
+        linear-gradient(
+            160deg,
+            #FF7CB6,
+            #FF5A9D,
+            #E93C86
+        );
+
+    border:2px solid rgba(255,255,255,.12);
+
+    box-shadow:
+
+        inset 0 2px rgba(255,255,255,.18),
+
+        0 10px 25px rgba(0,0,0,.25);
+
+}
+
+/* brilho diagonal */
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-50%;
+
+    left:-120%;
+
+    width:70px;
+
+    height:220%;
+
+    transform:rotate(20deg);
+
+    background:
+
+    linear-gradient(
+
+        transparent,
+
+        rgba(255,255,255,.35),
+
+        transparent
+
+    );
+
+    transition:.8s;
+
+}
+
+.card:hover::before{
+
+    left:180%;
+
+}
+
+/* brilho interno */
+
+.card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    background:
+
+    radial-gradient(
+
+        circle at top,
+
+        rgba(255,255,255,.18),
+
+        transparent 60%
+
+    );
+
+}
+
+/* ==========================================================
+   EMOJI
+========================================================== */
+
+.card .emoji{
+
+    font-size:48px;
+
+    margin-bottom:14px;
+
+    filter:drop-shadow(
+
+        0 3px 10px rgba(255,255,255,.35)
+
+    );
+
+}
+
+/* ==========================================================
+   TEXTO
+========================================================== */
+
+.card span{
+
+    font-size:13px;
+
+    font-weight:500;
+
+    line-height:1.5;
+
+    padding:0 12px;
+
+    color:white;
+
+}
+
+/* ==========================================================
+   HOVER
+========================================================== */
+
+.card:hover{
+
+    transform:
+
+        translateY(-10px)
+
+        rotate(-2deg);
+
+    box-shadow:
+
+        0 18px 35px rgba(255,95,162,.35);
+
+}
+
+/* ==========================================================
+   VENCEDORA
+========================================================== */
+
+.card.active{
+
+    transform:
+
+        scale(1.15);
+
+    border-color:white;
+
+    z-index:100;
+
+    box-shadow:
+
+        0 0 25px rgba(255,255,255,.8),
+
+        0 0 50px rgba(255,95,162,.65),
+
+        0 0 90px rgba(255,95,162,.35);
+
+    animation:winnerCard .8s ease;
+
+}
+
+/* ==========================================================
+   ANIMAÇÃO
+========================================================== */
+
+@keyframes winnerCard{
+
+    0%{
+
+        transform:
+
+        scale(.8)
+
+        rotate(-8deg);
+
+    }
+
+    35%{
+
+        transform:
+
+        scale(1.25)
+
+        rotate(6deg);
+
+    }
+
+    65%{
+
+        transform:
+
+        scale(1.1)
+
+        rotate(-3deg);
+
+    }
+
+    100%{
+
+        transform:
+
+        scale(1.15)
+
+        rotate(0);
+
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVO
+========================================================== */
+
+@media(max-width:900px){
+
+    .machine{
+
+        border-radius:28px;
+
+    }
+
+    .cards-track{
+
+        gap:18px;
+
+        padding:15px 30px;
+
+    }
+
+    .card{
+
+        width:125px;
+
+        height:170px;
+
+    }
+
+    .card .emoji{
+
+        font-size:42px;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .machine{
+
+        padding:22px 0;
+
+    }
+
+    .fade{
+
+        width:60px;
+
+    }
+
+    .cards-track{
+
+        gap:14px;
+
+        padding:10px 18px;
+
+    }
+
+    .card{
+
+        width:105px;
+
+        height:145px;
+
+        border-radius:18px;
+
+    }
+
+    .card .emoji{
+
+        font-size:34px;
+
+        margin-bottom:10px;
+
+    }
+
+    .card span{
+
+        font-size:11px;
+
+        padding:0 8px;
+
+    }
+
+}
+
+/* ==========================================================
+   BOTÕES
+========================================================== */
+
+button{
+
+    position:relative;
+
+    overflow:hidden;
+
+    display:block;
+
+    width:100%;
+    max-width:340px;
+
+    margin:18px auto 0;
+
+    padding:18px 28px;
+
+    border:none;
+
+    border-radius:60px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    letter-spacing:.4px;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        var(--pink),
+        #ff74b4
+    );
+
+    box-shadow:
+
+        0 12px 30px rgba(255,95,162,.28);
+
+    transition:var(--transition);
+
+}
+
+/* brilho */
+
+button::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:80px;
+
+    height:100%;
+
+    transform:skewX(-25deg);
+
+    background:
+
+    linear-gradient(
+
+        transparent,
+
+        rgba(255,255,255,.45),
+
+        transparent
+
+    );
+
+}
+
+button:hover::before{
+
+    animation:buttonShine .8s linear;
+
+}
+
+button:hover{
+
+    transform:
+
+        translateY(-5px)
+
+        scale(1.02);
+
+    box-shadow:
+
+        0 20px 40px rgba(255,95,162,.35);
+
+}
+
+button:active{
+
+    transform:scale(.97);
+
+}
+
+@keyframes buttonShine{
+
+    from{
+
+        left:-120%;
+
+    }
+
+    to{
+
+        left:150%;
+
+    }
+
+}
+
+/* ==========================================================
+   BOTÃO COLEÇÃO
+========================================================== */
+
+#colecao{
+
+    background:
+
+    linear-gradient(
+        135deg,
+        var(--purple),
+        #b08cff
+    );
+
+    box-shadow:
+
+        0 12px 30px rgba(140,107,255,.25);
+
+}
+
+#colecao:hover{
+
+    box-shadow:
+
+        0 20px 40px rgba(140,107,255,.35);
+
+}
+
+/* ==========================================================
+   RESULTADO
+========================================================== */
+
+.result{
+
+    margin-top:60px;
+
+}
+
+/* ==========================================================
+   CARTA
+========================================================== */
+
+.love-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    max-width:700px;
+
+    margin:auto;
+
+    padding:45px;
+
+    border-radius:32px;
+
+    text-align:center;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #fffdfb,
+            #fff7fb
+        );
+
+    color:#444;
+
+    box-shadow:
+
+        0 30px 60px rgba(0,0,0,.28);
+
+    animation:cardAppear .8s ease;
+
+}
+
+/* brilho */
+
+.love-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+
+        circle at top,
+
+        rgba(255,255,255,.65),
+
+        transparent 65%
+
+    );
+
+}
+
+/* detalhe */
+
+.love-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:18px;
+
+    left:18px;
+
+    right:18px;
+
+    bottom:18px;
+
+    border-radius:22px;
+
+    border:1px solid rgba(255,95,162,.12);
+
+    pointer-events:none;
+
+}
+
+/* ==========================================================
+   CORAÇÃO
+========================================================== */
+
+.card-heart{
+
+    font-size:64px;
+
+    margin-bottom:18px;
+
+    animation:heartBeat 2s infinite;
+
+}
+
+/* ==========================================================
+   TÍTULO
+========================================================== */
+
+.love-card h2{
+
+    color:var(--pinkDark);
+
+    font-size:2rem;
+
+    margin-bottom:25px;
+
+}
+
+/* ==========================================================
+   MENSAGEM
+========================================================== */
+
+#mensagem{
+
+    color:#555;
+
+    line-height:2;
+
+    font-size:1.08rem;
+
+    min-height:140px;
+
+}
+
+/* ==========================================================
+   ASSINATURA
+========================================================== */
+
+.signature{
+
+    margin-top:40px;
+
+}
+
+.signature span{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    color:#777;
+
+    font-style:italic;
+
+}
+
+.signature strong{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:2rem;
+
+    color:var(--pink);
+
+}
+
+/* ==========================================================
+   RODAPÉ
+========================================================== */
+
+footer{
+
+    margin-top:65px;
+
+    text-align:center;
+
+}
+
+footer p{
+
+    max-width:650px;
+
+    margin:auto;
+
+    color:rgba(255,255,255,.82);
+
+    line-height:2;
+
+    font-size:1rem;
+
+}
+
+/* ==========================================================
+   TOAST
+========================================================== */
+
+.nova-cartinha{
+
+    position:fixed;
+
+    top:30px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    padding:16px 30px;
+
+    border-radius:50px;
+
+    color:white;
+
+    font-weight:600;
+
+    z-index:999999;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        var(--pink),
+        var(--purple)
+    );
+
+    box-shadow:
+
+        0 20px 40px rgba(0,0,0,.25);
+
+    animation:toastShow .45s ease;
+
+}
+
+/* ==========================================================
+   CORAÇÕES
+========================================================== */
+
+.floating-heart{
+
+    position:fixed;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    font-size:26px;
+
+    z-index:99999;
+
+    animation:heartFly 4s linear forwards;
+
+}
+
+/* ==========================================================
+   ANIMAÇÕES
+========================================================== */
+
+@keyframes cardAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(40px)
+
+            scale(.95);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0)
+
+            scale(1);
+
+    }
+
+}
+
+@keyframes heartBeat{
+
+    0%,100%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.12);
+
+    }
+
+}
+
+@keyframes heartFly{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+
+            translateY(0)
+
+            scale(.5)
+
+            rotate(0);
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+
+            translateY(-260px)
+
+            rotate(35deg)
+
+            scale(1.8);
+
+    }
+
+}
+
+@keyframes toastShow{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateX(-50%)
+
+            translateY(-20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateX(-50%)
+
+            translateY(0);
+
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVO
+========================================================== */
+
+@media(max-width:768px){
+
+    button{
+
+        max-width:100%;
+
+        font-size:16px;
+
+    }
+
+    .love-card{
+
+        padding:30px 25px;
+
+    }
+
+    .love-card h2{
+
+        font-size:1.5rem;
+
+    }
+
+    .card-heart{
+
+        font-size:52px;
+
+    }
+
+    #mensagem{
+
+        font-size:1rem;
+
+        min-height:auto;
+
+    }
+
+    .signature strong{
+
+        font-size:1.7rem;
+
+    }
+
+}
+
+@media(max-width:420px){
+
+    .love-card{
+
+        padding:22px 18px;
+
+        border-radius:24px;
+
+    }
+
+    footer p{
+
+        font-size:.92rem;
+
+    }
+
+}
+
+/* ==========================================================
+   MODAL
+========================================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+    background:rgba(6,6,15,.72);
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+
+    z-index:999999;
+
+    animation:modalFade .35s ease;
+
+}
+
+/* ==========================================================
+   CONTEÚDO
+========================================================== */
+
+.modal-content{
+
+    position:relative;
+
+    width:100%;
+    max-width:900px;
+
+    max-height:85vh;
+
+    overflow-y:auto;
+
+    padding:45px 35px 45px 45px;
+
+    border-radius:34px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.96),
+            rgba(255,250,253,.98)
+        );
+
+    background-clip:padding-box;
+
+}
+
+/* brilho */
+
+.modal-content::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+
+        circle at top,
+
+        rgba(255,255,255,.7),
+
+        transparent 60%
+
+    );
+
+    pointer-events:none;
+
+}
+
+/* detalhe */
+
+.modal-content::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:18px;
+
+    border-radius:24px;
+
+    border:1px solid rgba(255,95,162,.12);
+
+    pointer-events:none;
+
+}
+
+/* ==========================================================
+   TÍTULO
+========================================================== */
+
+.modal-content h2{
+
+    text-align:center;
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:2.7rem;
+
+    color:var(--pink);
+
+    margin-bottom:12px;
+
+}
+
+/* ==========================================================
+   FECHAR
+========================================================== */
+
+#fecharColecao{
+
+    position:absolute;
+
+    top:18px;
+
+    right:24px;
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    color:#999;
+
+    font-size:30px;
+
+    transition:var(--transition);
+
+}
+
+#fecharColecao:hover{
+
+    background:#FFEAF3;
+
+    color:var(--pink);
+
+    transform:rotate(90deg);
+
+}
+
+/* ==========================================================
+   PROGRESSO
+========================================================== */
+
+#progresso{
+
+    margin:20px auto 35px;
+
+    text-align:center;
+
+    font-weight:600;
+
+    color:var(--pinkDark);
+
+    font-size:1.05rem;
+
+}
+
+/* ==========================================================
+   LISTA
+========================================================== */
+
+#listaColecao{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:18px;
+
+}
+
+/* ==========================================================
+   CARTÃO
+========================================================== */
+
+.itemColecao{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:22px;
+
+    border-radius:22px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #FFF8FC,
+            #FFF3F9
+        );
+
+    border:1px solid #FFD3E6;
+
+    transition:var(--transition);
+
+    box-shadow:
+
+        0 10px 25px rgba(0,0,0,.08);
+
+}
+
+/* brilho */
+
+.itemColecao::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-40px;
+
+    right:-40px;
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            rgba(255,95,162,.18),
+
+            transparent
+
+        );
+
+}
+
+/* hover */
+
+.itemColecao:hover{
+
+    transform:
+
+        translateY(-6px);
+
+    box-shadow:
+
+        0 20px 35px rgba(255,95,162,.18);
+
+}
+
+/* ==========================================================
+   TÍTULO
+========================================================== */
+
+.itemColecao h3{
+
+    margin-bottom:10px;
+
+    color:var(--pinkDark);
+
+    font-size:1.15rem;
+
+}
+
+/* ==========================================================
+   TEXTO
+========================================================== */
+
+.itemColecao p{
+
+    color:#555;
+
+    line-height:1.8;
+
+    font-size:.95rem;
+
+}
+
+/* ==========================================================
+   BLOQUEADA
+========================================================== */
+
+.itemColecao.bloqueada{
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #F3F3F3,
+            #ECECEC
+        );
+
+    border-color:#DDD;
+
+    filter:grayscale(.9);
+
+}
+
+.itemColecao.bloqueada::before{
+
+    display:none;
+
+}
+
+.itemColecao.bloqueada h3{
+
+    color:#999;
+
+}
+
+.itemColecao.bloqueada p{
+
+    color:#AAA;
+
+}
+
+/* cadeado */
+
+.itemColecao.bloqueada::after{
+
+    content:"🔒";
+
+    position:absolute;
+
+    right:18px;
+
+    top:18px;
+
+    font-size:24px;
+
+}
+
+/* ==========================================================
+   SCROLL
+========================================================== */
+
+.modal-content::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.modal-content::-webkit-scrollbar-track{
+
+    margin:20px 0;
+
+    border-radius:50px;
+
+    background:transparent;
+
+}
+
+.modal-content::-webkit-scrollbar-thumb{
+
+    border-radius:50px;
+
+    background:
+        linear-gradient(
+            var(--pink),
+            var(--purple)
+        );
+
+    border:2px solid transparent;
+    background-clip:padding-box;
+
+}
+
+/* ==========================================================
+   ANIMAÇÕES
+========================================================== */
+
+@keyframes modalFade{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVO
+========================================================== */
+
+@media(max-width:900px){
+
+    .modal-content{
+
+        padding:30px;
+
+    }
+
+    #listaColecao{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .modal{
+
+        padding:15px;
+
+    }
+
+    .modal-content{
+
+        padding:24px 18px;
+
+        border-radius:24px;
+
+    }
+
+    .modal-content h2{
+
+        font-size:2rem;
+
+    }
+
+    .itemColecao{
+
+        padding:18px;
+
+    }
+
+}
+
+/* ==========================================================
+   MICROANIMAÇÕES
+========================================================== */
+
+*{
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+.card,
+.itemColecao,
+.photo,
+.love-card,
+.modal-content{
+
+    will-change:transform;
+
+}
+
+/* ==========================================================
+   SELEÇÃO DE TEXTO
+========================================================== */
+
+::selection{
+
+    background:var(--pink);
+
+    color:white;
+
+}
+
+::-moz-selection{
+
+    background:var(--pink);
+
+    color:white;
+
+}
+
+/* ==========================================================
+   LINKS
+========================================================== */
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+a:hover{
+
+    color:#FFD99A;
+
+}
+
+/* ==========================================================
+   HOVER SUAVE PARA TODOS OS CARDS
+========================================================== */
+
+.profile,
+.machine,
+.contador-amor,
+.love-card{
+
+    transition:
+
+        transform .35s,
+        box-shadow .35s;
+
+}
+
+.profile:hover,
+.machine:hover,
+.love-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/* ==========================================================
+   GLASS MAIS BONITO
+========================================================== */
+
+.profile,
+.machine,
+.contador-amor{
+
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+
+}
+
+/* ==========================================================
+   SOMBRA GLOBAL
+========================================================== */
+
+.profile,
+.machine,
+.modal-content,
+.love-card{
+
+    box-shadow:
+
+        0 25px 70px rgba(0,0,0,.28);
+
+}
+
+/* ==========================================================
+   EFEITO DE ENTRADA
+========================================================== */
+
+.header,
+.profile,
+.machine,
+.result,
+footer{
+
+    animation:fadeUp .8s ease both;
+
+}
+
+.profile{
+
+    animation-delay:.15s;
+
+}
+
+.machine{
+
+    animation-delay:.30s;
+
+}
+
+.result{
+
+    animation-delay:.45s;
+
+}
+
+footer{
+
+    animation-delay:.6s;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0);
+
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVIDADE
+========================================================== */
+
+@media(max-width:1200px){
+
+    .container{
+
+        max-width:95%;
+
+    }
+
+}
+
+@media(max-width:992px){
+
+    body{
+
+        padding:20px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    body{
+
+        padding:15px;
+
+    }
+
+    .container{
+
+        padding:25px;
+
+    }
+
+    .subtitle{
+
+        max-width:100%;
+
+    }
+
+    .profile>p{
+
+        max-width:100%;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    body{
+
+        padding:10px;
+
+    }
+
+    .container{
+
+        border-radius:20px;
+
+        padding:18px;
+
+    }
+
+    .header{
+
+        margin-bottom:40px;
+
+    }
+
+    .profile{
+
+        margin-bottom:45px;
+
+    }
+
+    .machine{
+
+        margin-bottom:35px;
+
+    }
+
+    footer{
+
+        margin-top:40px;
+
+    }
+
+}
+
+/* ==========================================================
+   REDUZIR ANIMAÇÕES
+========================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}
+
+/* ==========================================================
+   TELAS GRANDES
+========================================================== */
+
+@media(min-width:1600px){
+
+    .container{
+
+        max-width:1100px;
+
+    }
+
+}
+
+/* ==========================================================
+   OTIMIZAÇÕES
+========================================================== */
+
+img{
+
+    user-select:none;
+    pointer-events:none;
+
+}
+
+button{
+
+    user-select:none;
+
+}
+
+.card{
+
+    user-select:none;
+
+}
+
+/* ==========================================================
+   FIM
+========================================================== */

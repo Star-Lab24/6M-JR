@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cartinhas ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EGMSRPYSCP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EGMSRPYSCP');
+</script>
+
+<body>
+
+    <!-- Fundo -->
+    <div class="background">
+        <div class="stars"></div>
+    </div>
+
+    <main class="container">
+
+        <!-- Título -->
+        <header class="header">
+
+            <h1>❤️ Cartinhas Para Ti ❤️</h1>
+
+            <p class="subtitle">
+                Sempre que seu coração precisar de um abraço,
+                deixe uma cartinha encontrar você.
+            </p>
+
+        </header>
+
+        <!-- Perfil -->
+        <section class="profile">
+
+            <div class="photo">
+
+                <img src="image.png" alt="Raissa">
+
+            </div>
+
+            <h2>Para a mulher da minha vida ❤️</h2>
+
+            <p>
+                Cada uma dessas cartinhas foi escrita pensando
+                em você. Espero que cada mensagem consiga
+                arrancar um sorriso, aquecer seu coração e
+                lembrar o quanto você é amada.
+            </p>
+
+
+            <section class="contador-amor">
+
+           <h2>❤️ Estamos juntos há</h2>
+
+          <div id="diasJuntos" class="dias-juntos">
+              Calculando...
+          </div>
+
+           <p>
+              E eu escolheria você em todos eles. ❤️
+          </p>
+
+            </section>
+
+        </section>
+
+        <!-- Máquina -->
+        <section class="machine">
+
+            <div class="fade left"></div>
+
+            <div class="cards-track" id="cardsTrack">
+
+                <div class="card">💌</div>
+                <div class="card">💖</div>
+                <div class="card">🌹</div>
+                <div class="card">❤️</div>
+                <div class="card">✨</div>
+                <div class="card">💞</div>
+                <div class="card">🤍</div>
+                <div class="card">🌸</div>
+                <div class="card">💕</div>
+                <div class="card">💌</div>
+                <div class="card">❤️</div>
+                <div class="card">🌹</div>
+
+            </div>
+
+            <div class="fade right"></div>
+
+            <div class="selector"></div>
+
+        </section>
+
+        <!-- Botões -->
+        <button id="sortear">
+
+            💌 Abrir uma Cartinha
+
+        </button>
+
+        <button id="colecao">
+
+            📖 Minha coleção
+
+        </button>
+
+        <!-- Carta -->
+        <section class="result">
+
+            <div class="love-card">
+
+                <div class="card-heart">
+
+                    ❤️
+
+                </div>
+
+                <h2>Uma cartinha para você</h2>
+
+                <p id="mensagem">
+
+                    Clique no botão acima e deixe
+                    o destino escolher uma mensagem
+                    feita especialmente para você.
+
+                </p>
+
+                <div class="signature">
+
+                    <span>Com todo o meu amor...</span>
+
+                    <strong>ASS: James ❤️</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Rodapé -->
+        <footer>
+
+            <p>
+                "Independentemente do dia, da distância ou das
+                dificuldades... meu lugar favorito sempre será
+                ao seu lado."
+            </p>
+
+        </footer>
+
+    </main>
+
+    <!-- Modal da coleção -->
+    <div id="modalColecao" class="modal">
+
+        <div class="modal-content">
+
+            <span id="fecharColecao">&times;</span>
+
+            <h2>📖 Minha coleção</h2>
+
+            <p id="progresso">0 / 0 encontradas</p>
+
+            <div id="listaColecao"></div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
